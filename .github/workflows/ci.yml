@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.9", "3.11"]   # 3.9: simulator side only, the MCP SDK needs 3.10
+    env:
+      OMP_NUM_THREADS: "1"
+      NUMBA_NUM_THREADS: "2"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: pip install git+https://github.com/coburg-as-lab/cplan
+      - run: pip install -e ".[planning,server,dev]"
+      - run: ruff check . && ruff format --check .
+      - if: matrix.python-version == '3.11'
+        run: mypy
+      - run: pytest -q

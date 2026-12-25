@@ -1,0 +1,80 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "planner-mcp"
+version = "0.1.0"
+description = "Classical motion planners as MCP tools: a language model drives a simulated car by choosing planner, turn, speed and lane"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "the planner-mcp authors" }]
+requires-python = ">=3.9"
+keywords = ["MCP", "Model Context Protocol", "motion planning", "autonomous driving", "Claude", "HUGSIM"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Science/Research",
+  "Operating System :: POSIX :: Linux",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Topic :: Scientific/Engineering",
+  "Typing :: Typed",
+]
+# cplan (https://github.com/coburg-as-lab/cplan) is not on PyPI and has to be installed first, see README.md.
+# It is needed wherever the planners run, not by `planner-mcp serve`.
+dependencies = []
+
+[project.optional-dependencies]
+# the simulator side
+planning = ["numpy>=1.21", "scipy>=1.7", "matplotlib>=3.5", "pillow>=9", "opencv-python-headless>=4.5,<4.11"]
+# the MCP server; the MCP SDK needs Python 3.10
+server = ["mcp>=2.4,<3; python_version >= '3.10'"]
+dev = ["pytest>=8", "ruff==0.17.7", "mypy>=1.11", "pre-commit>=3"]
+
+[project.urls]
+Homepage = "https://github.com/coburg-as-lab/planner-mcp"
+Issues = "https://github.com/coburg-as-lab/planner-mcp/issues"
+Changelog = "https://github.com/coburg-as-lab/planner-mcp/blob/main/CHANGELOG.md"
+
+[project.scripts]
+planner-mcp = "planner_mcp.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["planner_mcp*"]
+
+[tool.setuptools.package-data]
+planner_mcp = ["presets.json", "prompts/*.md", "py.typed"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "NPY", "D", "ANN", "RUF"]
+ignore = [
+  "ANN401", # Any for values whose type cplan or JSON leaves open
+  "D107",   # constructor arguments are documented in the class docstring
+]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["D", "ANN"]
+
+[tool.mypy]
+packages = ["planner_mcp"]
+python_version = "3.11"
+strict = true
+warn_return_any = false # cplan has no type information
+
+[[tool.mypy.overrides]]
+module = ["cplan.*", "scipy.*"]
+ignore_missing_imports = true
+follow_imports = "skip"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

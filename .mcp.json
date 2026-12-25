@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "planner": {
+      "command": "planner-mcp",
+      "args": ["plan"]
+    },
+    "planner-demo": {
+      "command": "planner-mcp",
+      "args": ["demo"]
+    }
+  }
+}
