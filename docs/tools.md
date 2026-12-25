@@ -47,6 +47,11 @@ every lane change. For each one the text gives the end point, mean and final spe
 another object (once with the predicted motion, once with objects keeping their measured velocity), a warning
 if the car would be hit within 8 s, and the share of the plan on the drivable area.
 
+![Bird's-eye view with candidate plans](assets/birds_eye_view.png)
+
+*Bird's-eye view in the demo world: a parked car ahead (red), an oncoming car whose measured motion is the black
+arrow, and candidate plans A, B, C, …*
+
 ## plan_path
 
 `planner-mcp plan` serves a single tool without state. It searches a path for a car on an open plane.

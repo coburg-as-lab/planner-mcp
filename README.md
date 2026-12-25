@@ -4,10 +4,15 @@ Classical motion planners as [MCP](https://modelcontextprotocol.io) tools. A lan
 drives a simulated car: once per second it looks at the cameras and a bird's-eye view and chooses a planner,
 a turn, a speed and a lane. The planner turns that choice into a trajectory. The model is not trained for it.
 
-![Bird's-eye view with candidate plans](docs/assets/birds_eye_view.png)
+![Claude passes an oncoming car that turns into its lane](docs/assets/teaser.webp)
 
-*What the model sees in the demo world: a parked car ahead (red), an oncoming car whose measured motion is
-the black arrow, and candidate plans A, B, C, …*
+*Claude Opus 5.6 drives in the simulator [HUGSIM](https://github.com/hyzhou404/HUGSIM) (PandaSet scene
+`053_extreme_00`, played at simulated speed; the simulation waits while Claude thinks). An oncoming car turns into
+its lane; Claude passes on the left and returns. Right: the plan of the classical planner (blue) and the other car
+(red). Below: the action Claude chose and its reason.*
+
+On all 436 HUGSIM scenarios, Claude Opus 5.6 reaches an HD-Score of 58.6 with these tools; hybrid A*
+without a model reaches 40.4. See the [evaluation](docs/evaluation.md).
 
 ## Install
 
