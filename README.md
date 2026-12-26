@@ -8,11 +8,11 @@ a turn, a speed and a lane. The planner turns that choice into a trajectory. The
 
 *Claude Opus 5.6 drives in the simulator [HUGSIM](https://github.com/hyzhou404/HUGSIM) (PandaSet scene
 `053_extreme_00`, played at simulated speed; the simulation waits while Claude thinks). An oncoming car turns into
-its lane; Claude passes on the left and returns. Right: the plan of the classical planner (blue) and the other car
+its lane; Claude passes on the left and returns. Right: the driven plan (blue) and the other car
 (red). Below: the action Claude chose and its reason.*
 
-On all 436 HUGSIM scenarios, Claude Opus 5.6 reaches an HD-Score of 58.6 with these tools; hybrid A*
-without a model reaches 40.4. See the [evaluation](docs/evaluation.md).
+On all 436 HUGSIM scenarios, Claude Opus 5.6 reaches a planned HD-Score of 60.1 with these tools; hybrid
+A* without a model reaches 42.3. See the [evaluation](docs/evaluation.md).
 
 ## Install
 
